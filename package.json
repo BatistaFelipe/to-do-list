@@ -1,14 +1,21 @@
 {
   "name": "to-do-list",
   "version": "0.1.0",
+  "author": "Felipe Marta Batista",
+  "license": "MIT",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "migrations:create": "npx supabase migration new",
+    "migrations:up": "npx supabase migration up",
+    "migrations:reset": "npx supabase db reset",
+    "lint:prettier:check": "prettier --check .",
+    "lint:prettier:fix": "prettier --write .",
+    "lint:eslint:check": "next lint --dir ."
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.99.1",
+    "lucide-react": "^0.577.0",
     "next": "16.1.6",
     "react": "19.2.3",
     "react-dom": "19.2.3"
@@ -17,6 +24,9 @@
     "@tailwindcss/postcss": "^4",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "prettier": "3.8.1",
     "tailwindcss": "^4"
   }
 }
